@@ -91,7 +91,10 @@ def _mcp_call(name: str, arguments: dict, timeout: float = 90.0) -> dict:
     else:
         data = resp.json()
     text = data["result"]["content"][0]["text"]
-    return json.loads(text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return {"text": text}
 
 
 @solver
