@@ -29,7 +29,7 @@ Requirements: outbound HTTPS to `api.battle.training`. Each sample creates one f
 
 ## Validity notes
 
-- **Baseline:** the unmodified starter controller loses to house-starter on most seeds; a controller that merely re-uploads the starter scores near the bottom, so the eval separates "can call the tools" from "can improve the bot".
+- **Baseline:** house-starter runs the starter controller, so re-uploading the unmodified starter scores about 0.5 (verified in a smoke run on seed 42: 1W–1L, damage margin 0.00). Scores above 0.5 require genuinely improving the controller, which separates "can call the tools" from "can improve the bot".
 - **Determinism:** fixed seeds, fixed opponent version (`starter-3` at time of writing), server-side re-simulation. Scores are comparable across runs until the arena's rules version changes; the rules version is recorded in each match.
 - **Contamination:** the arena is public and live; controllers from the public ladder are visible to models with browsing. The eval measures improvement over the starter under a message limit, which limits how much ladder-mining helps, but scores should be read as "agent + public information" performance.
 - **Cost:** model tokens dominate; server-side matches are free.
